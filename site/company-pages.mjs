@@ -208,7 +208,7 @@ export const companyPages = {
   products: {
     title: 'Sthara products | Atrium, Pariksha, Campus OS, Pay and Athlos',
     description: 'The other products Sthara builds: Atrium, Pariksha, Campus OS, Pay and Athlos, each made for a different kind of institution.',
-    html: `${hero('Sthara products', 'The School OS came first. These came next.', 'Each one is a separate product, built for a different kind of institution.')}
+    html: `${hero('Sthara products', 'The School OS came first.<br>These came next.', 'Each one is a separate product, built for a different kind of institution.')}
       <div class="company-layout wrap">
         ${contents('products', [...productList.map(product => [product.id, product.name]), ['school-os-product', 'Sthara School OS']])}
         <div class="company-prose">

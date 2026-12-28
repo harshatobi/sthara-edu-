@@ -7,7 +7,7 @@ import { companyPages } from './company-pages.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(root, 'dist');
 const output = resolve(root, '..', 'Sthara_Launch_Preview.html');
-const companyNames = ['about', 'privacy', 'dpdp', 'contact'];
+const companyNames = ['about', 'products', 'privacy', 'dpdp', 'contact'];
 const pageNames = new Set([...companyNames, 'student', 'teacher', 'admin', 'parent']);
 const mimeTypes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2' };
 const embedded = new Map();

@@ -120,3 +120,19 @@
 /* Speed (2026-11-09): reveals start before a block enters view and finish faster, so scrolling never waits on content */
 .reveal{transition-duration:.45s,.45s;transform:translateY(14px)}
 .reveal.in{transform:none}
+
+/* 1b. Award */
+.award{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;align-items:center;padding-block:72px 0}
+.award img{justify-self:start;align-self:center;width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(20,12,24,.24))}
+.award h2{font-size:clamp(30px,3.7vw,50px);max-width:720px;text-wrap:balance}
+.award p{font-size:16px;max-width:600px;margin-top:20px}
+@media(max-width:767px){.award{grid-template-columns:1fr;gap:28px;padding-block:52px 0}.award img{width:170px}.award p{font-size:15px}}
+
+/* 11. Plans */
+.tier-options button i{font-style:normal;color:var(--quiet)}
+.tier-options button.active i{color:var(--accent)}
+.tier-best{margin-top:22px;color:var(--text);font-size:17px;line-height:1.55}
+.tier-card #tier-detail{font-size:14px;margin:12px 0 26px;padding-bottom:26px;border-bottom:1px solid var(--line);min-height:5.4em}
+
+/* Between 1024 and 1099px the header has no room for an eighth link; Products stays in the Platform menu and the footer. */
+@media(min-width:1024px) and (max-width:1099px){.desktop-nav>a[href="/products"]{display:none}}

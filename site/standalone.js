@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const company = document.getElementById('company-page');
   const homeTitle = document.title;
-  const companyNames = new Set(['about', 'privacy', 'dpdp', 'contact']);
+  const companyNames = new Set(['about', 'products', 'privacy', 'dpdp', 'contact']);
   const roleNames = new Set(['student', 'teacher', 'admin', 'parent']);
   let currentCompany = '';
 

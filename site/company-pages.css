@@ -95,3 +95,15 @@
 .company-leader-portrait{display:block;width:132px;height:132px;object-fit:cover;border-radius:18px;margin-bottom:18px;border:1px solid var(--line);background:var(--surface)}
 @media(max-width:767px){.company-leader-portrait{width:104px;height:104px;border-radius:14px;margin-bottom:14px}}
 @media print{.company-leader-portrait{width:90px;height:90px}}
+/* Products page: a leader-style row per product, with its status and what it does */
+.company-product{scroll-margin-top:118px}
+.company-product:first-child{padding-top:0}
+.company-leaders:has(>.company-product:first-child){border-top:0}
+.company-product h3{font-size:26px;max-width:none}
+.company-prose .company-product-status{display:inline-block;margin-top:18px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:11px;line-height:1.6;color:var(--muted)}
+.company-prose .company-product-status.is-available{border-color:var(--accent);color:var(--accent)}
+.company-prose .company-product-summary{font-size:16px;line-height:1.75;color:var(--text)}
+.company-product-points{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.company-product-points li{position:relative;padding-left:22px;font-size:13px;line-height:1.8;color:var(--muted)}
+.company-product-points li::before{content:"";position:absolute;left:0;top:.85em;width:10px;height:2px;background:var(--accent)}
+.company-prose .company-product-link{font-size:13px;font-weight:700;margin-top:22px}

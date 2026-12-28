@@ -46,7 +46,7 @@ const { roles, moduleMarkup } = runInNewContext(`${appSource.slice(roleStart, ro
 function links(html) {
   return roleLinks(html
     .replaceAll('https://www.sthara.in/#/dpdp%23dp-residency', '/dpdp#dp-residency')
-    .replace(/https:\/\/(?:www\.)?sthara\.in\/#\/(about|privacy|dpdp|contact)/g, '/$1')
+    .replace(/https:\/\/(?:www\.)?sthara\.in\/#\/(about|products|privacy|dpdp|contact)/g, '/$1')
     .replaceAll('https://www.sthara.in/login', escape(appURL.href))
     .replaceAll('href="#/', 'href="/')
     .replaceAll('href="#contact"', 'href="/contact"')
@@ -65,7 +65,7 @@ template = links(template)
   .replace(/  <button class="review-button"[\s\S]*?<\/dialog>\n/, '')
   .replace('Interactive design concept. Not the live product.', 'Product examples use sample data.')
   .replace('<noscript><div class="no-script">Enable JavaScript to explore the interactive concepts. Pricing, policies and contact links remain available.</div></noscript>', '<noscript><div class="no-script">JavaScript is needed for interactive examples and the enquiry form. You can also email <a href="mailto:coo@sthara.in">coo@sthara.in</a>.</div></noscript>')
-  .replace('<div><a href="/privacy">Privacy</a>', `<div class="footer-links"><a href="/about">About us</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>${appMode ? '<a href="/terms">Terms</a>' : ''}`)
+  .replace('<div><a href="/privacy">Privacy</a>', `<div class="footer-links"><a href="/about">About us</a><a href="/products">Products</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>${appMode ? '<a href="/terms">Terms</a>' : ''}`)
   .replace('<link rel="stylesheet" href="refinement.css">', '<link rel="stylesheet" href="refinement.css">\n  <link rel="stylesheet" href="company-pages.css">\n  <link rel="stylesheet" href="enquiry-form.css">\n  <link rel="stylesheet" href="launch.css">')
   .replace('<script src="hero-motion.js">', '<script src="launch.js"></script>\n  <script src="hero-motion.js">')
   .replace('<script src="app.js"></script>', '<script src="app.js"></script>\n  <script src="enquiry-form.js"></script>');

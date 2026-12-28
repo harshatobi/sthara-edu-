@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(root, 'dist');
-const expected = ['home', 'student', 'teacher', 'admin', 'parent', 'about', 'privacy', 'dpdp', 'contact'];
+const expected = ['home', 'student', 'teacher', 'admin', 'parent', 'about', 'products', 'privacy', 'dpdp', 'contact'];
 const failures = [];
 const documents = new Map();
 const scripts = new Set();
@@ -79,11 +79,11 @@ async function verifyReference(value, fromFile, route, context) {
 try {
   const report = JSON.parse(await readFile(resolve(root, 'BUILD_REPORT.json'), 'utf8'));
   check(['preview', 'production'].includes(report.mode), 'Build report has no recognized mode.');
-  check(report.pages?.length === 9, 'Build report must contain exactly nine pages.');
+  check(report.pages?.length === expected.length, `Build report must contain exactly ${expected.length} pages.`);
   const declared = new Map((report.pages || []).map(page => [page.key, page]));
   check(expected.every(key => declared.has(key)), 'Build report is missing one or more expected pages.');
   const pageFiles = (await readdir(dist)).filter(file => file.endsWith('.html') && file !== '404.html');
-  check(pageFiles.length === 9, 'dist must contain nine main HTML pages (plus optional 404.html).');
+  check(pageFiles.length === expected.length, `dist must contain ${expected.length} main HTML pages (plus optional 404.html).`);
   const seenTitles = new Set();
 
   for (const key of expected) {
@@ -112,7 +112,7 @@ try {
       const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || '';
       const linksIn = section => new Set(tags(section).filter(tag => tag.name === 'a').map(tag => tag.attrs.href));
       const footerLinks = linksIn(footer);
-      for (const page of ['about', 'privacy', 'dpdp', 'contact']) check(footerLinks.has(`/${page}`), `${filename}: footer lacks /${page}.`);
+      for (const page of ['about', 'products', 'privacy', 'dpdp', 'contact']) check(footerLinks.has(`/${page}`), `${filename}: footer lacks /${page}.`);
       for (const nav of ['Primary navigation', 'Mobile navigation']) {
         const section = [...header.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi)].find(match => tags(match[0])[0]?.attrs['aria-label'] === nav)?.[0] || '';
         check(linksIn(section).has('/dpdp'), `${filename}: ${nav} lacks a direct /dpdp link.`);
@@ -161,7 +161,7 @@ try {
     console.error(`Static verification failed (${failures.length}):\n${failures.map(message => `- ${message}`).join('\n')}`);
     process.exitCode = 1;
   } else {
-    console.log(`Verified 9 ${report.mode} pages: metadata, navigation, ${references} local references, contact integration, and 3 unchanged Astra assets.`);
+    console.log(`Verified ${expected.length} ${report.mode} pages: metadata, navigation, ${references} local references, contact integration, and 3 unchanged Astra assets.`);
     console.log(`Syntax passed for ${scripts.size} JavaScript files. Browser behaviour and live email delivery require separate checks.`);
   }
 } catch (error) {

@@ -5,7 +5,7 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 // at its clean URLs. It only takes paths the app doesn't use: the portals (/student, /teacher,
 // /admin, /parent), /login and the APIs are untouched.
 const MARKETING: [string, string][] = [
-  ['/', 'index'], ['/about', 'about'], ['/privacy', 'privacy'], ['/dpdp', 'dpdp'], ['/contact', 'contact'],
+  ['/', 'index'], ['/about', 'about'], ['/products', 'products'], ['/privacy', 'privacy'], ['/dpdp', 'dpdp'], ['/contact', 'contact'],
   ['/for/students', 'for-students'], ['/for/teachers', 'for-teachers'],
   ['/for/administrators', 'for-administrators'], ['/for/parents', 'for-parents'],
 ];

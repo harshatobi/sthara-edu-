@@ -22,13 +22,60 @@ const contents = (page, links) => `
 const related = (current) => `
   <nav class="company-related wrap" aria-label="Company and policies">
     <p>More about Sthara</p>
-    ${[['about', 'About us'], ['privacy', 'Privacy Policy'], ['dpdp', 'DPDP architecture'], ['contact', 'Contact us']]
+    ${[['about', 'About us'], ['products', 'Sthara products'], ['privacy', 'Privacy Policy'], ['dpdp', 'DPDP architecture'], ['contact', 'Contact us']]
       .filter(([key]) => key !== current)
       .map(([key, label]) => `<a href="/${key}">${label}<span aria-hidden="true">↗</span></a>`).join('')}
   </nav>`;
 
 // Regional partners show on About only once the partnership agreement is signed (Moses, 2026-11-05).
 const PARTNERS_LIVE = true;
+
+// The other Sthara products. Each line is taken from that product's own repository; a product links out only
+// when it has a public site. "In development" means it is not offered as live: keep it until that changes.
+const productList = [
+  {
+    id: 'atrium', name: 'Sthara Atrium', status: 'Available now', audience: 'For institutions of any kind',
+    summary: 'An enterprise CRM deployed around your institution, connecting people, sales, operations and finance on one shared record.',
+    points: ['Every enquiry gets an owner, checked against everyone you already know', 'Calls, messages, tasks and deals stay on the person’s timeline', 'Invoices and payments sit on the same record', 'A log of every tracked change, and mobile numbers masked until they are needed'],
+    link: ['https://atrium.sthara.in', 'Visit Sthara Atrium']
+  },
+  {
+    id: 'pariksha', name: 'Sthara Pariksha', status: 'Available now', audience: 'For UPSC coaching institutes',
+    summary: 'Exam preparation for coaching institutes, starting with the UPSC Civil Services Examination.',
+    points: ['A bank of official past questions, tagged to the syllabus', 'Timed Prelims mocks, marked the UPSC way, with a rank list', 'Mains answers, typed or handwritten: AI suggests the marks and your faculty decide', 'A tutor that asks before it tells'],
+    note: 'Pariksha is not affiliated with the Union Public Service Commission.',
+    link: ['https://sthara-pariksha.vercel.app', 'Visit Sthara Pariksha']
+  },
+  {
+    id: 'campus-os', name: 'Sthara Campus OS', status: 'In development', audience: 'For colleges and universities',
+    summary: 'What the School OS does for a school, rebuilt for higher education, around one permanent record for each student.',
+    points: ['Programmes, batches, degree rules and courses shared between departments', 'Timetables, attendance and early warning', 'Exams from the timetable to hall tickets, seating and marking', 'Fees, documents and certificates on the same record']
+  },
+  {
+    id: 'pay', name: 'Sthara Pay', status: 'In development', audience: 'For institutions that collect fees',
+    summary: 'A payment platform that records every fee, online or at the counter, and posts it to the books you already keep.',
+    points: ['Money goes to your own gateway account. Sthara never holds it', 'Payment links and QR codes for a whole class at once', 'Cash, cheque and bank transfers join the same record as online payments', 'Anything that doesn’t match waits for a person to decide']
+  },
+  {
+    id: 'athlos', name: 'Sthara Athlos', status: 'In development', audience: 'For US schools, colleges, clubs and leagues',
+    summary: 'One record that follows an athlete from season to season, team to team and coach to coach.',
+    points: ['Stats, coach notes, attendance and selection decisions in one place', 'Lineups picked for the opponent, with the reasons kept', 'Game simulations that use your own players’ numbers', 'A selection board from tryout to roster']
+  }
+];
+const productCard = product => `
+              <article class="company-leader company-product" id="${product.id}" aria-labelledby="product-${product.id}">
+                <div class="company-leader-name">
+                  <h3 id="product-${product.id}">${product.name}</h3>
+                  <p class="company-position">${product.audience}</p>
+                  <p class="company-product-status${product.link ? ' is-available' : ''}">${product.status}</p>
+                </div>
+                <div class="company-leader-bio">
+                  <p class="company-product-summary">${product.summary}</p>
+                  <ul class="company-product-points">${product.points.map(point => `<li>${point}</li>`).join('')}</ul>
+                  ${product.note ? `<p class="company-source-note">${product.note}</p>` : ''}
+                  <p class="company-product-link">${product.link ? `<a href="${product.link[0]}">${product.link[1]} ↗</a>` : `<a href="mailto:sales@sthara.in">Ask about ${product.name} ↗</a>`}</p>
+                </div>
+              </article>`;
 
 export const companyPages = {
   about: {
@@ -141,6 +188,7 @@ export const companyPages = {
           <section class="company-section" id="ab-today" aria-labelledby="about-today-heading">
             <h2 id="about-today-heading">Sthara today</h2>
             <ul>
+              <li>Winner of <a href="/#award">Excellence in Student Learning Intelligence 2026</a>, presented by The CConnects at the Growth Stories Summit &amp; Awards in New Delhi.</li>
               <li>Headquartered in Massachusetts, USA, with a branch in Hyderabad, India. Our servers and student records stay in India.</li>
               <li>Built on the CBSE 2026-27 curriculum for Classes 9 to 12, with NEET, JEE, EAPCET and Olympiad syllabi mapped to it, and support for 12 Indian languages.</li>
               <li>Working with schools across India${PARTNERS_LIVE ? ', with a regional team for North India covering New Delhi NCR, Uttar Pradesh, Uttarakhand and Haryana' : ''}.</li>
@@ -156,6 +204,24 @@ export const companyPages = {
           </section>
         </div>
       </div>${related('about')}`
+  },
+  products: {
+    title: 'Sthara products | Atrium, Pariksha, Campus OS, Pay and Athlos',
+    description: 'The other products Sthara builds: Atrium, Pariksha, Campus OS, Pay and Athlos, each made for a different kind of institution.',
+    html: `${hero('Sthara products', 'The School OS came first.<br>These came next.', 'Each one is a separate product, built for a different kind of institution.')}
+      <div class="company-layout wrap">
+        ${contents('products', [...productList.map(product => [product.id, product.name]), ['school-os-product', 'Sthara School OS']])}
+        <div class="company-prose">
+          <section class="company-section" aria-label="Sthara products">
+            <div class="company-leaders">${productList.map(productCard).join('')}
+            </div>
+            <div class="company-callout" id="school-os-product">
+              <h3>Looking for the School OS?</h3>
+              <p>That is the rest of this site: one living record for every student, for schools. <a href="/">See the School OS</a> or <a href="/contact">book a school pilot</a>.</p>
+            </div>
+          </section>
+        </div>
+      </div>${related('products')}`
   },
   privacy: {
     title: "Privacy Policy | Sthara",

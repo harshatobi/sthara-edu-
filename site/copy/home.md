@@ -106,18 +106,18 @@ Points:
 - AI marks are suggestions until a teacher confirms them.
 Link: Read our DPDP approach
 
-## 11. Pricing
-Eyebrow: PRICING
-H2: Plans from ₹2,000 per student, per year.
+## 11. Plans (prices removed 2026-12-28, Moses)
+Eyebrow: PLANS
+H2: Four plans. One whole platform.
 Body: Every plan includes the whole platform, Live Lab included. Higher plans add usage, creating your own Live Lab demos, admin-side AI, priority support and staff training.
 New comparison-table row, "Live Lab": Full library | Library + create new demos (monthly limit) | Library + create new demos (higher limit) | Custom
-Keep: tier buttons, calculator, comparison table, "Which plan is right for me?".
-Note under calculator: Billed annually. Prices exclude GST. Your final quote is confirmed with Sthara.
+Keep: tier buttons with a card for the chosen plan, what-changes table (no price row), "Which plan is right for me?".
+Note on the card: We quote for your school: the plan, your student numbers and the rollout. Button: Ask for a quote.
 
 ## 12. Pilot
 Eyebrow: START WITH ONE GRADE
 H2: One grade. One term. Your own school.
-Body: Run Sthara with your own teachers, students and parents on real schoolwork. At the end of term we review what changed together, and you decide. The pilot is priced from the plan you choose: the per-student price, for the students in the pilot grade, for the length of the pilot. It is credited in full to your first year if you continue.
+Body: Run Sthara with your own teachers, students and parents on real schoolwork. At the end of term we review what changed together, and you decide. The pilot is quoted from the plan you choose, for the students in the pilot grade and the length of the pilot. It is credited in full to your first year if you continue.
 Second beat: Already using another system? We import your existing student, attendance and fee records, so you don't start from zero.
 Steps: Choose the grade | Bring the team | Use real schoolwork | Review the results together
 Buttons: Book a School Pilot | Talk to the team

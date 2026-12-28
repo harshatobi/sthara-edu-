@@ -1,6 +1,6 @@
 // Preserve incoming links from the current hash-based marketing site.
 (() => {
-  const pages = new Set(['about', 'privacy', 'dpdp', 'contact', 'student', 'teacher', 'admin', 'parent']);
+  const pages = new Set(['about', 'products', 'privacy', 'dpdp', 'contact', 'student', 'teacher', 'admin', 'parent']);
   if (location.hash.startsWith('#/')) {
     let target;
     try { target = decodeURIComponent(location.hash.slice(2)); } catch { return; }

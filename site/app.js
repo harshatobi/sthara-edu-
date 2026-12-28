@@ -12,7 +12,6 @@
   let storyConfirmed = false;
   let storyPlaying = false;
   let storyTimer = null;
-  let selectedTier = 2;
   let captures = Object.create(null);
   let objectUrls = new Set();
 
@@ -192,29 +191,16 @@
   }
 
   const tiers = [
-    { name: 'Aadhara', price: 2000, detail: 'Core platform with standard tutor exchanges and fixed usage limits. No admin-side AI.' },
-    { name: 'Sthamba', price: 2500, detail: 'Increased tutor exchanges and extendable usage on request. No admin-side AI.' },
-    { name: 'Shikhara', price: 3500, detail: 'Full admin-side AI, higher usage limits, priority support and staff training.' },
-    { name: 'Mandala', price: null, detail: 'School-group scope, cross-campus analytics and rollout support. Discuss volume pricing with Sthara.' }
+    { name: 'Aadhara', tag: 'The foundation', best: 'For schools starting out.', detail: 'Core platform with standard tutor exchanges and fixed usage limits. No admin-side AI.' },
+    { name: 'Sthamba', tag: 'More room to grow', best: 'For schools using Sthara across every class.', detail: 'Increased tutor exchanges and extendable usage on request. No admin-side AI.' },
+    { name: 'Shikhara', tag: 'The most support', best: 'For schools that want the most from the platform and the team.', detail: 'Full admin-side AI, higher usage limits, priority support and staff training.' },
+    { name: 'Mandala', tag: 'School groups & trusts', best: 'For school groups and trusts.', detail: 'School-group scope, cross-campus analytics and rollout support, shaped around your campuses.' }
   ];
-  const rupees = (value) => `₹${Math.round(value).toLocaleString('en-IN')}`;
-  function updateEstimate() {
-    const students = Number($('#students').value);
-    const tier = tiers[selectedTier];
-    $('#student-count').textContent = students.toLocaleString('en-IN');
-    $('#students').setAttribute('aria-valuetext', `${students.toLocaleString('en-IN')} students`);
-    $('#estimate-label').textContent = tier.price ? `Annual estimate · ${tier.name}` : 'School groups & trusts';
-    $('#annual-cost').textContent = tier.price ? rupees(students * tier.price) : 'Let’s scope it.';
-    $('#monthly-cost').textContent = tier.price ? `${rupees(tier.price / 12)} per student / month equivalent` : 'A quotation shaped around your campuses.';
-    $('#tier-detail').textContent = tier.detail;
-    $('#students').disabled = !tier.price;
-  }
   function selectTier(index) {
-    selectedTier = index;
     $$('[data-tier]').forEach((button) => { const active = Number(button.dataset.tier) === index; button.classList.toggle('active', active); button.setAttribute('aria-checked', String(active)); button.tabIndex = active ? 0 : -1; });
-    updateEstimate();
+    const tier = tiers[index];
+    for (const [id, text] of [['#tier-name', tier.name], ['#tier-tag', tier.tag], ['#tier-best', tier.best], ['#tier-detail', tier.detail]]) $(id).textContent = text;
   }
-  $('#students').addEventListener('input', updateEstimate);
 
   // Live Lab: predict, then reveal (two real screens from the presenter).
   const labMoments = {

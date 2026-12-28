@@ -1,7 +1,7 @@
 # Website launch checklist (www.sthara.in)
 
 The marketing site is built into the school app: `node site/build.mjs --app` (npm `prebuild` / `predev`) writes
-`public/site/`, and `next.config.ts` serves it at `/`, `/about`, `/privacy`, `/dpdp`, `/contact`, `/for/*`,
+`public/site/`, and `next.config.ts` serves it at `/`, `/about`, `/products`, `/privacy`, `/dpdp`, `/contact`, `/for/*`,
 `/robots.txt` and `/sitemap.xml`. `/login`, `/terms` and every portal are untouched.
 
 Verified 2026-09-25: `next build` passes with `VERCEL_ENV=production`; production server serves every page
@@ -52,5 +52,5 @@ wording changed) **before the first real school's data goes in**:
 
 Confirmed true: role-based access enforced in the database; encryption in transit; audit trail; no ads or
 trackers; teacher confirms AI marks; Gemini on a paid (billed) API key (as of 2026-09-28 prod and preview still share a free-tier key; enable billing before real data, or this claim is false), so inputs are not used to improve
-Google's products; grievance channel coo@sthara.in; pricing (Aadhara ₹2,000, Sthamba ₹2,500, Shikhara
-₹3,500, Mandala custom; paid pilot credited 100%); no real names in product screenshots.
+Google's products; grievance channel coo@sthara.in; plans
+(Aadhara, Sthamba, Shikhara, Mandala; no prices on the site since 2026-12-28; paid pilot credited 100%); no real names in product screenshots.

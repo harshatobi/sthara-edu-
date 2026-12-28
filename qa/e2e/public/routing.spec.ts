@@ -72,7 +72,7 @@ test.describe('Signed-out routing', () => {
 });
 
 test.describe('Public pages', () => {
-  const MARKETING = ['/', '/about', '/privacy', '/dpdp', '/contact', '/for/students', '/for/teachers', '/for/administrators', '/for/parents'];
+  const MARKETING = ['/', '/about', '/products', '/privacy', '/dpdp', '/contact', '/for/students', '/for/teachers', '/for/administrators', '/for/parents'];
 
   test('the marketing site is served with its security headers', async ({ request }) => {
     for (const p of MARKETING) {
